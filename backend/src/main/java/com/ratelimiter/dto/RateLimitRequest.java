@@ -1,4 +1,4 @@
-﻿package com.ratelimiter.dto;
+package com.ratelimiter.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
