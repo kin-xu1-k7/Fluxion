@@ -8,6 +8,57 @@ The project explores algorithm design, concurrency control, distributed state ma
 
 ---
 
+## Frontend Preview
+
+An interactive interface for exploring rate-limiting algorithms, their underlying architecture and live request decisions.
+
+### Landing Page
+
+![FLUXION landing page](evidence/screenshots/hero-01.png)
+
+### Technical Overview
+
+![FLUXION technical overview](evidence/screenshots/overview.png)
+
+### Architecture Explorer
+
+| Sliding Window | Redis State |
+|---|---|
+| ![Sliding Window architecture](evidence/screenshots/about-01.png) | ![Redis architecture](evidence/screenshots/about-02.png) |
+
+| Token Bucket | Atomic Operations |
+|---|---|
+| ![Token Bucket architecture](evidence/screenshots/about-03.png) | ![Atomic operations](evidence/screenshots/about-04.png) |
+
+### Interactive Algorithms
+
+![Interactive algorithm comparison](evidence/screenshots/algorithm.png)
+
+### Rate-Limiter Playground
+
+| Request Allowed — HTTP 200 | Rate Limit Exceeded — HTTP 429 |
+|---|---|
+| ![Token Bucket request allowed](evidence/screenshots/token-bucket.png) | ![Sliding Window request rejected](evidence/screenshots/sliding-window.png) |
+
+<details>
+<summary>More frontend screenshots</summary>
+
+#### Introduction
+
+![FLUXION introduction](evidence/screenshots/hero-02.png)
+
+#### Playground Configuration
+
+![Empty rate-limiter playground](evidence/screenshots/playground.png)
+
+#### Footer
+
+![FLUXION footer](evidence/screenshots/footer.png)
+
+</details>
+
+---
+
 ## Features
 
 - **Sliding Window:** Enforces configurable request limits over rolling time windows.
