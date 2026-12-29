@@ -35,6 +35,7 @@ The project explores algorithm design, concurrency control, distributed state ma
 | Mockito | Test isolation and mocking |
 | Docker | Container packaging |
 | PowerShell | Development and verification scripts |
+| React + Vite + Tailwind CSS | Interactive frontend and live rate-limiter playground |
 
 ## Architecture
 
@@ -285,6 +286,36 @@ Adjust the Redis hostname for your container runtime and network.
 
 ---
 
+## Frontend Application
+
+An interactive React + Vite frontend lives in `frontend/` and communicates directly with the Spring Boot backend via Axios (`frontend/src/services/rateLimitApi.js`).
+
+### Local Development
+
+1. Start the Spring Boot backend from `backend/` on port `8081` (`mvn spring-boot:run`).
+2. In a second terminal, start the Vite dev server from `frontend/`:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+During local development, `frontend/vite.config.js` proxies `/api/*` requests to `http://localhost:8081`.
+
+### Production Build
+
+Set `VITE_API_BASE_URL` when hosting the frontend on a different origin from the Spring Boot API (leave empty when served behind a same-origin reverse proxy):
+
+```bash
+cd frontend
+VITE_API_BASE_URL=https://api.example.com npm run build
+```
+
+See [`frontend/README.md`](frontend/README.md) and [`frontend/.env.example`](frontend/.env.example) for details.
+
+---
+
 ## Testing and Validation
 
 Run the automated test suite:
@@ -420,6 +451,11 @@ Fluxion/
 │   ├── PERFORMANCE.md
 │   └── REDIS_CONCURRENCY.md
 ├── frontend/
+│   ├── src/
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
 │   └── README.md
 ├── scripts/
 │   ├── run-memory.ps1

@@ -6,11 +6,23 @@ target/
 *.jar
 *.war
 
+# Node.js / frontend build output and coverage
+node_modules/
+dist/
+coverage/
+*.local
+
 # Local environment and secrets
 .env
 .env.*
 !.env.example
 application-local.properties
+
+# AI Studio workspace artifacts and temporary downloads
+.aistudio/
+public/assets/aistudio/
+public/downloads/
+*.zip
 
 # Logs and temporary files
 *.log
